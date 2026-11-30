@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#681b32">
+  <meta name="description" content="Discover the candle gift sets from Sinroe.">
+  <title>Sinroe — Candles</title>
+  <link rel="icon" href="assets/sinroe-icon.png">
+  <link rel="preload" as="image" href="assets/campaign-hero.webp">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/bodoni-normal.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/bodoni-italic.woff2">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="opening.css">
+  <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="afterglow.css">
+  <link rel="stylesheet" href="wine.css">
+  <link rel="stylesheet" href="ritual-gallery.css">
+  <script src="opening.js" defer></script>
+  <script src="catalog.js" defer></script>
+  <script src="store.js" defer></script>
+  <script src="motion.js" defer></script>
+  <script src="afterglow.js" defer></script>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="icon-btn menu-toggle" type="button" data-panel="menu" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav aria-label="Main navigation" class="desktop-nav">
+        <a href="#collections">Find your ritual</a>
+        <a href="#ritual">The Mood Studio</a>
+      </nav>
+      <a class="wordmark" href="#top" aria-label="Sinroe home">sinroe<span aria-hidden="true">✦</span></a>
+      <div class="header-actions">
+        <button class="icon-btn" type="button" data-panel="search" aria-label="Search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.8"/><path d="m15 15 5 5"/></svg>
+        </button>
+        <button class="icon-btn header-saved" type="button" data-panel="saved" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S3 14.8 3 8.7A4.7 4.7 0 0 1 12 7a4.7 4.7 0 0 1 9 1.7c0 6.1-9 11.3-9 11.3Z"/></svg>
+        </button>
+        <button class="icon-btn bag-toggle" type="button" data-panel="bag" aria-label="Cart, 0 items">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.5 11h11l2-7H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span class="cart-label" aria-hidden="true">Cart</span><span class="bag-count">0</span>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title" data-spark-field>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-photo"><img class="hero-image" src="assets/campaign-hero.webp" alt="" width="1536" height="1024" fetchpriority="high"></div>
+        <div class="hero-light"></div>
+        <div class="hero-orbits"><i></i><i></i><b>✧</b></div>
+        <div class="hero-dust">
+          <i style="--x:63%;--y:73%;--delay:-1"><span></span></i><i style="--x:83%;--y:42%;--delay:-5"><span></span></i>
+          <i style="--x:72%;--y:63%;--delay:-4"><span></span></i><i style="--x:91%;--y:69%;--delay:-2"><span></span></i>
+          <i style="--x:75%;--y:32%;--delay:-6"><span></span></i><i style="--x:58%;--y:55%;--delay:-8"><span></span></i>
+        </div>
+      </div>
+      <div class="hero-layout frame">
+        <div class="hero-content">
+          <p class="eyebrow hero-eyebrow"><span aria-hidden="true">✦</span> SINROE CANDLES</p>
+          <h1 id="hero-title"><span class="hero-line"><span>Objects for</span></span>
+            <span class="hero-line"><em>softer hours.</em></span></h1>
+          <p class="hero-desc">Sculptural candles for slow mornings, low lights, and the hours in between.</p>
+          <div class="hero-actions">
+            <a class="button butter" href="#collections" data-magnetic>Shop the collection</a>
+            <button class="replay-button" type="button" data-play-opening data-magnetic><span class="replay-icon" aria-hidden="true">▷</span> Replay opening</button>
+          </div>
+        </div>
+      </div>
+      <a class="hero-scroll" href="#collections"><span aria-hidden="true"></span> Explore the collection</a>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <div class="ticker-line"><span>Candle gift sets</span><i>✧</i><span>Flowers in wax</span><i>✧</i><span>Light for two</span><i>✧</i><span>Roses in bloom</span><i>✧</i></div>
+        <div class="ticker-line"><span>Candle gift sets</span><i>✧</i><span>Flowers in wax</span><i>✧</i><span>Light for two</span><i>✧</i><span>Roses in bloom</span><i>✧</i></div>
+      </div>
+    </div>
+
+    <section class="collections ritual-gallery frame" id="collections" aria-labelledby="collections-title" data-scroll-track>
+      <div class="collection-head ritual-heading" data-reveal>
+        <div>
+          <p class="eyebrow ink-red">THE GIFT COLLECTION</p>
+          <h2 id="collections-title">Find your <em>ritual.</em></h2>
+        </div>
+      </div>
+      <div class="ritual-tiles" id="ritual-tiles"></div>
+    </section>
+
+    <section class="mood" id="ritual" aria-labelledby="mood-title" data-mood="after" data-scroll-track data-spark-field>
+      <div class="mood-inner frame">
+        <div class="mood-copy" data-reveal>
+          <p class="eyebrow"><span aria-hidden="true">✦</span> THE MOOD STUDIO</p>
+          <h2 id="mood-title">Set the<br><em>mood.</em></h2>
+          <p>Pick a moment. We’ll find something that belongs in it.</p>
+          <div class="mood-switch" role="group" aria-label="Choose a mood">
+            <button type="button" data-mood-choice="after" aria-pressed="true">After hours</button>
+            <button type="button" data-mood-choice="morning" aria-pressed="false">Slow morning</button>
+            <button type="button" data-mood-choice="gift" aria-pressed="false">Thinking of you</button>
+          </div>
+          <div id="mood-result" aria-live="polite"></div>
+          <button type="button" class="scene-light-button" data-scene-light aria-pressed="false">Light the scene</button>
+        </div>
+        <div class="mood-visual" data-reveal>
+          <div class="scene-halo" aria-hidden="true"></div>
+          <div class="orbit-ring" aria-hidden="true"></div>
+          <div class="mood-media-frame">
+            <video class="sinroe-mood-video" data-src="assets/videos/sinroe-mood-video.mp4" poster="assets/videos/sinroe-mood-poster.jpg" width="1280" height="720" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+          </div>
+          <span class="mood-spark" aria-hidden="true">✧</span>
+          <span class="scene-glint" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="help frame" id="help" aria-labelledby="help-title">
+      <div data-reveal>
+        <p class="eyebrow ink-red">CUSTOMER CARE</p>
+        <h2 id="help-title">Care & <em>delivery.</em></h2>
+      </div>
+      <div class="faq" data-reveal>
+        <details><summary>How do I burn my candle safely?</summary><p>Place it upright on a heat-resistant surface, keep it away from drafts and flammable objects, and never leave it unattended. For sculptural candles, use a tray that can catch melted wax.</p></details>
+        <details><summary>Where will Sinroe ship?</summary><p>This storefront previews delivery within India. Final serviceable PIN codes, shipping fees and delivery estimates will be available when the store opens.</p></details>
+        <details><summary>What if something arrives damaged?</summary><p>Keep the packaging and take clear photos of the item and shipping label. Sinroe’s support details and return policy will be available at launch.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="frame footer-main">
+      <div class="foot-brand">
+        <a class="wordmark" href="#top" aria-label="Sinroe home">sinroe<span>✦</span></a>
+        <p>For the first sip and the last light.</p>
+      </div>
+      <nav aria-label="Shop links">
+        <h2>Explore</h2>
+        <a href="#collections">Find your ritual</a>
+        <a href="#ritual">The Mood Studio</a>
+        <button type="button" data-play-opening>Replay opening</button>
+      </nav>
+      <nav aria-label="Customer care">
+        <h2>Customer care</h2>
+        <a href="#help">Care & delivery</a>
+        <button type="button" data-panel="saved">Wishlist</button>
+      </nav>
+    </div>
+    <div class="frame footer-bottom"><span>© Sinroe</span><span>India · INR ₹</span><span>Store preview</span></div>
+  </footer>
+
+  <dialog id="store-panel" aria-labelledby="panel-title">
+    <div class="panel-shell">
+      <div class="panel-head">
+        <h2 id="panel-title"></h2>
+        <button type="button" class="icon-btn close-panel" data-close aria-label="Close dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div id="panel-body" class="panel-body"></div>
+    </div>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <dialog id="opening" aria-label="Sinroe animated opening">
+    <div class="opening-frame" aria-hidden="true">
+      <div class="opening-satin"></div>
+      <div class="opening-grid"></div>
+      <div class="opening-orbit"></div>
+      <div class="opening-prelude opening-prelude--candles">
+        <div class="opening-orbit"></div>
+        <div class="opening-echo">
+          <div class="opening-echo-row">
+            <div class="opening-echo-track">
+              <span>“Good things</span><span>“Good things</span><span>“Good things</span>
+            </div>
+          </div>
+          <div class="opening-echo-row">
+            <div class="opening-echo-track">
+              <span>glow slowly.”</span><span>glow slowly.”</span><span>glow slowly.”</span>
+            </div>
+          </div>
+        </div>
+        <div class="opening-brand">
+          <span class="opening-logo"><span>L</span><span>I</span><span>G</span><span>H</span><span>T</span><span>&nbsp;IT.</span><i>✦</i></span>
+          <p>Candles, ceramics &amp; gifts</p>
+        </div>
+        <span class="opening-star star-high">✧</span>
+        <span class="opening-star star-low">✦</span>
+      </div>
+      <div class="opening-prelude opening-prelude--ceramics">
+        <div class="opening-orbit"></div>
+        <div class="opening-echo">
+          <div class="opening-echo-row">
+            <div class="opening-echo-track">
+              <span>“A slower sip</span><span>“A slower sip</span><span>“A slower sip</span>
+            </div>
+          </div>
+          <div class="opening-echo-row">
+            <div class="opening-echo-track">
+              <span>changes the day.”</span><span>changes the day.”</span><span>changes the day.”</span>
+            </div>
+          </div>
+        </div>
+        <div class="opening-brand">
+          <span class="opening-logo"><span>P</span><span>O</span><span>U</span><span>R</span><span>&nbsp;SL</span><span>OW.</span><i>✦</i></span>
+          <p>Candles, ceramics &amp; gifts</p>
+        </div>
+        <span class="opening-star star-high">✧</span>
+        <span class="opening-star star-low">✦</span>
+      </div>
+      <div class="opening-echo">
+        <div class="opening-echo-row">
+          <div class="opening-echo-track">
+            <span>sinroe&nbsp; ✦ &nbsp;sinroe&nbsp; ✦ &nbsp;sinroe&nbsp; ✦ &nbsp;</span><span>sinroe&nbsp; ✦ &nbsp;sinroe&nbsp; ✦ &nbsp;sinroe&nbsp; ✦ &nbsp;</span>
+          </div>
+        </div>
+        <div class="opening-echo-row">
+          <div class="opening-echo-track">
+            <span>sinroe&nbsp; ✧ &nbsp;sinroe&nbsp; ✧ &nbsp;sinroe&nbsp; ✧ &nbsp;</span><span>sinroe&nbsp; ✧ &nbsp;sinroe&nbsp; ✧ &nbsp;sinroe&nbsp; ✧ &nbsp;</span>
+          </div>
+        </div>
+      </div>
+      <div class="opening-brand opening-final-brand">
+        <svg class="opening-emblem" viewBox="200 190 580 730" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="opening-emblem-wax" x1="0%" y1="0%" x2="88%" y2="100%">
+              <stop stop-color="#fff0dc"/>
+              <stop offset=".47" stop-color="#e5a4a2"/>
+              <stop offset=".73" stop-color="#f5c4b7"/>
+              <stop offset="1" stop-color="#d99a9b"/>
+            </linearGradient>
+          </defs>
+          <g fill="url(#opening-emblem-wax)">
+            <path class="emblem-sweep-top" d="M644 282C601 209 522 188 449 205C368 223 292 276 274 343C251 422 309 475 408 504C442 513 475 518 508 523C496 507 484 492 477 471C411 443 366 409 350 363C329 300 368 254 422 229C495 195 591 216 644 282Z"/>
+            <path class="emblem-cup" d="M517 545C465 528 339 555 336 582C333 594 343 646 355 722L380 732C371 674 365 627 363 601C384 609 417 613 450 616C472 618 482 628 483 652C484 676 488 689 506 691C523 692 530 680 533 660C535 645 543 635 554 638C568 642 568 674 564 707C560 735 560 756 575 757C590 759 593 742 589 718C580 655 584 608 627 585C571 602 460 606 397 598C367 594 358 586 363 577C380 561 458 541 517 545Z"/>
+            <path class="emblem-sweep-bottom" d="M583 500C674 521 760 568 765 660C771 757 686 847 597 891C536 921 465 915 410 895C469 907 544 891 603 864C535 879 481 859 419 823C364 790 330 753 283 750C247 748 223 765 216 798C216 740 259 699 308 701C395 702 440 797 520 834C609 875 683 833 704 751C727 661 676 579 557 536C562 522 570 510 583 500Z"/>
+            <path class="emblem-flame" fill-rule="evenodd" d="M540 278C566 305 610 368 600 425C595 468 568 489 552 510C542 525 537 544 536 574C532 543 527 519 517 504C494 482 483 458 492 426C504 377 556 351 540 278ZM555 419C551 445 531 455 526 478C522 492 526 504 535 516C548 496 568 469 555 419Z"/>
+            <path class="emblem-spark" d="M702 243C701 298 686 312 646 314C688 317 701 333 702 388C703 333 716 317 757 314C716 312 703 298 702 243Z"/>
+          </g>
+        </svg>
+        <span class="opening-final-title">
+          <span class="opening-logo"><span>s</span><span>i</span><span>n</span><span>r</span><span>o</span><span>e</span></span>
+          <span class="opening-final-candles">candles</span>
+        </span>
+      </div>
+      <span class="opening-star star-high">✧</span>
+      <span class="opening-star star-low">✦</span>
+      <div class="opening-progress"><span></span></div>
+    </div>
+    <button type="button" id="skip-opening">Skip opening</button>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,235 @@
+.ritual-gallery {
+  padding-block: clamp(70px, 10vw, 146px) clamp(86px, 11vw, 166px);
+  scroll-margin-top: 72px;
+}
+.ritual-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px 36px;
+  margin-bottom: clamp(22px, 4vw, 54px);
+}
+.ritual-tiles {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: clamp(16px, 3.6vw, 60px);
+  padding: clamp(14px, 3.5vw, 54px);
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 17% 4%, #a94962 0, transparent 51%),
+    radial-gradient(ellipse at 85% 86%, #7b2940 0, transparent 56%),
+    #471425;
+}
+.ritual-tiles::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: repeating-linear-gradient(135deg, transparent 0 42px, #f5d6b80c 43px 44px);
+  content: '';
+}
+.ritual-tile {
+  --tilt: -2.3deg;
+  --sway: 7px;
+  --delay: 0ms;
+  display: block;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  text-align: start;
+  color: var(--ink);
+  cursor: pointer;
+}
+.ritual-tile:nth-child(2) { --tilt: 2.2deg; --sway: -8px; --delay: 90ms; margin-top: clamp(12px, 3vw, 44px); }
+.ritual-tile:nth-child(3) { --tilt: 1.7deg; --sway: -6px; --delay: 180ms; }
+.ritual-tile:nth-child(4) { --tilt: -1.8deg; --sway: 7px; --delay: 270ms; margin-top: clamp(12px, 3vw, 44px); }
+.ritual-card {
+  display: block;
+  padding: clamp(6px, .8vw, 12px);
+  border-radius: 9px;
+  background: var(--cream);
+  box-shadow: 0 18px 42px #25090f75;
+  transform: rotate(var(--tilt));
+  transition: transform .55s cubic-bezier(.2,.8,.2,1), box-shadow .55s;
+}
+.ritual-tile:is(:hover, :focus-visible) { z-index: 1; }
+.ritual-tile:is(:hover, :focus-visible) .ritual-card {
+  transform: translateY(-7px) rotate(0) scale(1.025);
+  box-shadow: 0 26px 56px #23080d9c;
+}
+.ritual-tile:focus-visible { outline-color: var(--cream); outline-offset: 8px; }
+.ritual-photo {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1.55;
+  border-radius: 5px;
+  background: #efcfc5;
+}
+.ritual-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 53%;
+  transform: scale(var(--photo-zoom, 1.025));
+  transition: transform .8s cubic-bezier(.2,.8,.2,1);
+}
+.ritual-tile:first-child .ritual-photo img { object-position: 50% 61%; }
+.ritual-tile:last-child .ritual-photo img {
+  --photo-zoom: 1.17;
+  transform-origin: center bottom;
+}
+.ritual-tile:is(:hover, :focus-visible) .ritual-photo img { transform: scale(calc(var(--photo-zoom, 1.025) + .06)); }
+.ritual-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: .62em .32em .25em;
+  font-family: var(--serif);
+  font-size: clamp(1.15rem, 2.7vw, 2.65rem);
+  line-height: 1.02;
+}
+.ritual-open {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: clamp(28px, 3.4vw, 46px);
+  aspect-ratio: 1;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  font: 500 1.3rem/1 system-ui, sans-serif;
+  color: var(--wine, #681b32);
+  transition: background .25s, color .25s, rotate .4s;
+}
+.ritual-tile:is(:hover, :focus-visible) .ritual-open {
+  rotate: 90deg;
+  color: var(--cream);
+  background: var(--wine, #681b32);
+}
+.is-arriving .ritual-tile {
+  animation: ritual-arrive .88s var(--delay) cubic-bezier(.2,.8,.23,1) both,
+    ritual-sway 3.6s calc(.9s + var(--delay)) ease-in-out;
+}
+@keyframes ritual-arrive {
+  from { opacity: 0; transform: perspective(700px) translateY(54px) rotateX(-28deg) scale(.92); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ritual-sway {
+  from { transform: translateY(0); }
+  36% { transform: translateY(var(--sway)); }
+  72% { transform: translateY(calc(var(--sway) * -.5)); }
+  to { transform: none; }
+}
+
+.ritual-detail-media {
+  position: relative;
+  display: grid;
+  grid-template: 1fr / 1fr;
+  align-self: center;
+  overflow: hidden;
+  isolation: isolate;
+  perspective: 850px;
+  aspect-ratio: 1.04;
+  background: #f0d3c9;
+}
+.ritual-detail-media > * { grid-area: 1 / 1; }
+.ritual-detail .detail-photo,
+.ritual-detail-cover {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-height: none;
+  object-fit: cover;
+}
+.ritual-detail-cover { z-index: 1; }
+.ritual-detail[data-unveil-style="velvet"] .ritual-detail-cover { transform: scale(1.17); transform-origin: center bottom; }
+.ritual-detail .detail-photo[src$="roses-detail.jpg"] { --detail-scale: 1.07; }
+.ritual-detail .detail-photo { transform: scale(var(--detail-scale, 1)); }
+.ritual-detail-sheen {
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(113deg, transparent 31%, #ffe3c885 48%, #fff9dcaa 50%, transparent 63%);
+  mix-blend-mode: screen;
+}
+.ritual-detail[data-unveil-style]:not(.is-unveiled) .detail-photo { visibility: hidden; }
+.ritual-detail.is-unveiled .ritual-detail-cover {
+  animation: ritual-cover-strip .92s cubic-bezier(.64,.03,.2,1) both;
+}
+.ritual-detail.is-unveiled .detail-photo {
+  animation: ritual-image-in .86s .14s cubic-bezier(.21,.89,.31,1) both;
+}
+.ritual-detail.is-unveiled .ritual-detail-sheen { animation: ritual-light .87s .13s ease-out both; }
+.ritual-detail.is-unveiled .detail-copy { animation: ritual-copy-in .5s .18s ease-out both; }
+.ritual-detail[data-unveil-style="bloom"].is-unveiled .ritual-detail-cover { animation-name: ritual-cover-bloom; }
+.ritual-detail[data-unveil-style="fold"] .ritual-detail-cover { transform-origin: left; }
+.ritual-detail[data-unveil-style="fold"].is-unveiled .ritual-detail-cover { animation-name: ritual-cover-fold; }
+.ritual-detail[data-unveil-style="velvet"].is-unveiled .ritual-detail-cover { animation-name: ritual-cover-velvet; }
+.ritual-detail[data-unveil-style="velvet"] .ritual-detail-sheen { rotate: -28deg; }
+.ritual-detail .detail-price small {
+  font: 500 .78rem/1.25 system-ui, sans-serif;
+  color: var(--wine-dark);
+  padding-inline-start: .25em;
+}
+.ritual-detail .detail-actions { flex-wrap: wrap; }
+.ritual-detail .detail-actions .button { min-width: 8.5rem; }
+.checkout-primary { width: 100%; }
+.checkout-form, .checkout-review { display: grid; gap: 16px; }
+.checkout-form :is(.preview-note, .field, .summary-list),
+.checkout-review :is(.preview-note, .summary-list, ul) { margin: 0; }
+.checkout-form input { min-height: 44px; font-size: 1rem; }
+.checkout-form .linkish { justify-self: start; min-height: 44px; }
+.checkout-review ul { padding-inline-start: 1.3em; }
+@keyframes ritual-cover-strip {
+  from { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+  to { clip-path: polygon(112% 0, 150% 0, 128% 100%, 101% 100%); }
+}
+@keyframes ritual-cover-bloom {
+  from { opacity: 1; transform: scale(1); filter: blur(0); }
+  to { opacity: 0; transform: scale(1.34) rotate(7deg); filter: blur(9px); }
+}
+@keyframes ritual-cover-fold {
+  from { transform: rotateY(0); }
+  70% { opacity: 1; }
+  to { transform: rotateY(-92deg); opacity: 0; }
+}
+@keyframes ritual-cover-velvet {
+  from { clip-path: inset(0 0 0 0 round 0); }
+  to { clip-path: inset(100% 40% 0 40% round 45%); }
+}
+@keyframes ritual-image-in {
+  from { transform: scale(calc(var(--detail-scale, 1) + .16)); filter: blur(3px); }
+  to { transform: scale(var(--detail-scale, 1)); filter: blur(0); }
+}
+@keyframes ritual-light {
+  from { opacity: 0; transform: translateX(-80%); }
+  42% { opacity: .82; }
+  to { opacity: 0; transform: translateX(76%); }
+}
+@keyframes ritual-copy-in {
+  from { opacity: .15; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@media (max-width: 620px) {
+  .ritual-heading { display: block; }
+  .ritual-tiles { gap: 16px 10px; }
+  .ritual-photo { aspect-ratio: 1.1; }
+  .ritual-caption { min-height: 3em; }
+  .ritual-detail-media { aspect-ratio: 1.24; max-height: 48dvh; }
+  .ritual-detail .detail-photo { object-position: center 62%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ritual-tiles .ritual-tile,
+  .ritual-detail *,
+  .ritual-card, .ritual-photo img, .ritual-open { animation: none !important; transition: none !important; }
+  .ritual-detail-cover { display: none; }
+  .ritual-detail[data-unveil-style]:not(.is-unveiled) .detail-photo { visibility: visible; }
+}
